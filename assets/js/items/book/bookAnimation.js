@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { showcasePosition, facingYaw } from '../../utils/showcase.js';
+import { gsap } from 'gsap';
 
 // GSAP timelines that fly a book from the shelf to its showcase pose and back.
 // Both read the live animation params via book._params() and tween the book's
@@ -10,7 +11,7 @@ export function buildOpenTimeline(book) {
     const { duration, zOut, showcaseY, coverAngle, bookRotation, ease,
             pageFanAngle, pullOffDist, moveMult, rotateMult, coverOpenMult, pageFanMult,
             rotateOverlap, coverDelay, pageFanOffset } = p.open;
-    const tl = window.gsap.timeline();
+    const tl = gsap.timeline();
 
     // Showcase target: a fixed distance in front of the camera (zOut), centered
     // in view, so the open book fills the frame the same however far the camera
@@ -96,7 +97,7 @@ export function buildCloseTimeline(book) {
     const targetZ = book.isHovered
         ? book.initialZ + p.hover.zOffset
         : book.initialZ;
-    const tl = window.gsap.timeline();
+    const tl = gsap.timeline();
 
     // 1. Pages settle and cover begins closing
     tl.to(book.parts.pages.rotation, {

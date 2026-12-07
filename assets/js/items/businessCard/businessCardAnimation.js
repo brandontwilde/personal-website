@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { BUSINESS_CARD_DEFAULTS } from '../../config/constants.js';
 import { showcasePosition, facingYaw } from '../../utils/showcase.js';
 import { localCardCenter } from './businessCardGeometry.js';
+import { gsap } from 'gsap';
 
 // GSAP timelines for the flying card: out of the tray to a showcase pose facing the
 // camera (flipping to its contact side), and back down into the holder.
@@ -17,7 +18,7 @@ export function buildOpenTimeline(card) {
         : new THREE.Vector3(0, 16, 185);
     // Orbit/zoom locus while the card is on display.
     card._showcaseCenter = target.clone();
-    const tl = window.gsap.timeline();
+    const tl = gsap.timeline();
 
     // 1. Card pops up slightly from the stack
     tl.to(card.flyingCard.position, {
@@ -60,7 +61,7 @@ export function buildOpenTimeline(card) {
 
 export function buildCloseTimeline(card) {
     const { duration } = card._p().close;
-    const tl = window.gsap.timeline();
+    const tl = gsap.timeline();
 
     // Remove HTML overlay immediately so links don't intercept clicks
     // during the close animation.

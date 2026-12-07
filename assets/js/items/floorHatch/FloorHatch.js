@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FLOOR_HATCH, FLOOR_Y, WALL_Z } from '../../config/constants.js';
 import { InteractiveItem } from '../InteractiveItem.js';
 import { chalkboardTexture } from './floorHatchTextures.js';
+import { gsap } from 'gsap';
 
 const H = FLOOR_HATCH;
 const DEG = Math.PI / 180;
@@ -101,7 +102,7 @@ export class FloorHatch extends InteractiveItem {
         this.isHovered = isHovered;
         if (this.isOpen) return;
 
-        window.gsap.to(this.hinge.rotation, {
+        gsap.to(this.hinge.rotation, {
             x:        isHovered ? -H.HOVER_ANGLE * DEG : 0,
             duration: H.HOVER_TIME,
             ease:     'power2.out',
@@ -112,7 +113,7 @@ export class FloorHatch extends InteractiveItem {
     // vantage point they found it from.
     open() {
         this.isOpen = true;
-        window.gsap.to(this.hinge.rotation, {
+        gsap.to(this.hinge.rotation, {
             x:        -H.OPEN_ANGLE * DEG,
             duration: H.OPEN_TIME,
             ease:     'back.out(1.4)',
@@ -122,7 +123,7 @@ export class FloorHatch extends InteractiveItem {
     close() {
         this.isOpen = false;
         this.isHovered = false;
-        window.gsap.to(this.hinge.rotation, {
+        gsap.to(this.hinge.rotation, {
             x:        0,
             duration: H.CLOSE_TIME,
             ease:     'power2.inOut',

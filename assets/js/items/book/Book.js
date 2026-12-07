@@ -12,6 +12,7 @@ import {
 import { createContentPageTexture, computeContentSizing } from './bookContentPage.js';
 import { curveSpineGeometry } from './bookGeometry.js';
 import { buildOpenTimeline, buildCloseTimeline } from './bookAnimation.js';
+import { gsap } from 'gsap';
 
 // A single 3D book: builds its mesh + textures, handles hover, and orchestrates the
 // open/close showcase animation. Texture painting, content-page layout, spine math,
@@ -223,7 +224,7 @@ export class Book extends InteractiveItem {
 
         if (!(this._activeTl && this._activeTl.isActive())) {
             const { duration, zOffset, ease } = this._params().hover;
-            window.gsap.to(this.position, {
+            gsap.to(this.position, {
                 z:        isHovered ? this.initialZ + zOffset : this.initialZ,
                 duration,
                 ease,
@@ -257,7 +258,7 @@ export class Book extends InteractiveItem {
 
     open(ctx = {}) {
         if (this._activeTl) this._activeTl.kill();
-        window.gsap.killTweensOf(this.position); // clear any in-flight hover lift
+        gsap.killTweensOf(this.position); // clear any in-flight hover lift
         this.isOpen = true;
         // Clear any hover glow so the open book doesn't look clickable.
         Object.values(this.materials).forEach(mat => {
@@ -277,7 +278,7 @@ export class Book extends InteractiveItem {
 
     close() {
         if (this._activeTl) this._activeTl.kill();
-        window.gsap.killTweensOf(this.position); // clear any in-flight hover lift
+        gsap.killTweensOf(this.position); // clear any in-flight hover lift
         this.isOpen = false;
         // Remove the overlay immediately so its links can't intercept clicks mid-close.
         this._linkOverlay?.hide();

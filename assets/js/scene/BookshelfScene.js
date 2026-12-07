@@ -11,6 +11,7 @@ import { InteractionManager } from './InteractionManager.js';
 import { BOOKSHELF_DIMENSIONS, SHELF_SUPPORT, colors, BUSINESS_CARD_DEFAULTS } from '../config/constants.js';
 import { goodreadsSnapshot } from '../data/goodreadsSnapshot.js';
 import { fetchRecentReads } from '../data/goodreads.js';
+import { gsap } from 'gsap';
 
 export class BookshelfScene {
     constructor() {
@@ -311,7 +312,7 @@ export class BookshelfScene {
         const mats = Object.values(book.materials);
         mats.forEach(m => { m.transparent = true; m.opacity = from; });
         const proxy = { o: from };
-        window.gsap.to(proxy, {
+        gsap.to(proxy, {
             o: to,
             duration: 0.5,
             ease: 'power2.inOut',

@@ -9,22 +9,20 @@
 
     <link rel="preload" as="image" href="assets/textures/wood2-h-cropped.png" />
 
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://i.gr-assets.com" crossorigin />
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <!-- build:main -->
     <script type="importmap">
       {
         "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.min.js",
-          "three/examples/jsm/controls/OrbitControls": "https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js"
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/",
+          "gsap": "./node_modules/gsap/index.js"
         }
       }
     </script>
-    <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.min.js" crossorigin />
-    <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin />
-    <script type="module" src="assets/js/config/constants.js" defer></script>
-    <script type="module" src="main.js" defer></script>
+    <script type="module" src="main.js"></script>
+    <!-- /build:main -->
   </head>
   <body>
   </body>

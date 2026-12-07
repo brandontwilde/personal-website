@@ -3,6 +3,7 @@ import { ANIM_PARAMS, BOOK_DEFAULTS, BUSINESS_CARD_DEFAULTS } from '../../config
 import { InteractiveItem } from '../InteractiveItem.js';
 import { buildGeometry } from './businessCardGeometry.js';
 import { buildOpenTimeline, buildCloseTimeline } from './businessCardAnimation.js';
+import { gsap } from 'gsap';
 
 // A business card holder that sits on the shelf.
 // Cards lean back in a dark metal tray. On click, the top card detaches
@@ -61,7 +62,7 @@ export class BusinessCard extends InteractiveItem {
         if (this.isHovered === isHovered) return;
         this.isHovered = isHovered;
         if (!this.isOpen) {
-            window.gsap.to(this.position, {
+            gsap.to(this.position, {
                 z: isHovered ? this.initialZ + 0.4 : this.initialZ,
                 duration: 0.3, ease: 'power2.out',
             });

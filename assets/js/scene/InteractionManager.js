@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { INTERACTION } from '../config/constants.js';
 import { confirmLink, needsLinkConfirm } from '../ui/linkConfirm.js';
+import { gsap } from 'gsap';
 
 export class InteractionManager {
     constructor(camera, renderer, { onOpen, onShowcased, onCloseStart } = {}) {
@@ -49,7 +50,7 @@ export class InteractionManager {
         itemData.object.close();
         if (onComplete) {
             const delay = (window.animParams ?? { close: { openDelay: 0.4 } }).close.openDelay;
-            this._pendingOpen = window.gsap.delayedCall(delay, () => {
+            this._pendingOpen = gsap.delayedCall(delay, () => {
                 this._pendingOpen = null;
                 onComplete();
             });

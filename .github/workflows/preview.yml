@@ -14,9 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Collect site files
-        if: github.event.action != 'closed'
-        run: rsync -a --exclude .git --exclude .github --exclude .claude --exclude serve.py --exclude TODO.md --exclude CNAME ./ "$RUNNER_TEMP/site/"
+      - if: github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: github.event.action != 'closed'
+        run: npm ci
+      - if: github.event.action != 'closed'
+        run: npm run build
+      - if: github.event.action != 'closed'
+        run: rm dist/CNAME # previews live under the main domain's path
       - uses: rossjrw/pr-preview-action@v1
         with:
-          source-dir: ${{ runner.temp }}/site
+          source-dir: dist

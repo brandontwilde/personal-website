@@ -3,6 +3,7 @@ import { BOOK_DEFAULTS, BLOG_NOTEBOOK_DEFAULTS } from '../config/constants.js';
 import { forwardCameraEvents } from '../utils/LinkOverlay.js';
 import { InteractiveItem } from './InteractiveItem.js';
 import { canHover, confirmLink, needsLinkConfirm } from '../ui/linkConfirm.js';
+import { gsap } from 'gsap';
 
 // A spiral-bound notebook representing the blog link.
 // Sits on the shelf leaning at an angle rather than spine-out like books.
@@ -326,7 +327,7 @@ export class BlogNotebook extends InteractiveItem {
         if (this.isHovered === isHovered) return;
         this.isHovered = isHovered;
 
-        window.gsap.to(this.position, {
+        gsap.to(this.position, {
             z:        isHovered ? this.initialZ + BLOG_NOTEBOOK_DEFAULTS.HOVER_Z_OFFSET : this.initialZ,
             duration: BLOG_NOTEBOOK_DEFAULTS.HOVER_DURATION,
             ease:     'power2.out',
