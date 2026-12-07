@@ -13,13 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Collect site files
-        run: |
-          rsync -a --exclude .git --exclude .github --exclude .claude --exclude serve.py --exclude TODO.md ./ "$RUNNER_TEMP/site/"
-          touch "$RUNNER_TEMP/site/.nojekyll"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: ${{ runner.temp }}/site
+          folder: dist
           branch: gh-pages
           clean-exclude: pr-preview # leave open PR previews in place
           force: false

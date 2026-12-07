@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CAMERA_SETTINGS, BOOKSHELF_DIMENSIONS, BOOK_DEFAULTS, CONTROLS_SETTINGS, SHELF_SUPPORT, SHELF_YS, FLOOR_Y, WALL_Z } from '../config/constants.js';
+import { gsap } from 'gsap';
 
 // Owns the camera and OrbitControls, and choreographs them: auto-framing the shelves,
 // clamping to the room bounds, touch-gesture arbitration, and the lock / snap / focus /
@@ -244,12 +245,12 @@ export class CameraController {
         this._killFlyTweens();
         const { position0, target0 } = this.controls; // saved by saveState()
         this._flyTweens = [
-            window.gsap.to(this.camera.position, {
+            gsap.to(this.camera.position, {
                 x: position0.x, y: position0.y, z: position0.z,
                 duration: 0.6,
                 ease: 'power2.inOut',
             }),
-            window.gsap.to(this.controls.target, {
+            gsap.to(this.controls.target, {
                 x: target0.x, y: target0.y, z: target0.z,
                 duration: 0.6,
                 ease: 'power2.inOut',
