@@ -8,6 +8,7 @@ import {
     createTitlePageTexture,
     createLogoFrontMaterial,
     loadCoverImage,
+    blankPageTexture,
 } from './bookTextures.js';
 import { createContentPageTexture, computeContentSizing } from './bookContentPage.js';
 import { curveSpineGeometry } from './bookGeometry.js';
@@ -35,6 +36,7 @@ export class Book extends InteractiveItem {
         // legible; every other book keeps its full content on the spine.
         this.spineText = modalInfo?.kind === 'review' ? titleParts(content).main : content;
         this._typeScale = 1;
+        this._pagesPainted = false;
 
         // Books with structured content derive their trim size from how much content
         // they hold (fixed readable type → dimensions follow the text, like real
@@ -85,12 +87,12 @@ export class Book extends InteractiveItem {
                 metalness: M.COVER_METALNESS,
             }),
             titlePage: new THREE.MeshStandardMaterial({
-                map:       createTitlePageTexture(this),
+                map:       blankPageTexture(),
                 roughness: M.COVER_ROUGHNESS,
                 metalness: M.COVER_METALNESS,
             }),
             contentPage: new THREE.MeshStandardMaterial({
-                map:       createContentPageTexture(this),
+                map:       blankPageTexture(),
                 roughness: M.PAGE_ROUGHNESS,
                 metalness: M.PAGE_METALNESS,
             }),
@@ -256,7 +258,20 @@ export class Book extends InteractiveItem {
 
     // ─── Open / Close ───────────────────────────────────────────────────────────
 
+    // Paints the title and content pages, which only show once the book is open.
+    // Returns the new textures, or [] if they are already painted.
+    paintPages() {
+        if (this._pagesPainted) return [];
+        const title   = createTitlePageTexture(this);
+        const content = createContentPageTexture(this);
+        this.materials.titlePage.map   = title;
+        this.materials.contentPage.map = content;
+        this._pagesPainted = true; // only once both exist, so a failed paint retries on open
+        return [title, content];
+    }
+
     open(ctx = {}) {
+        this.paintPages();
         if (this._activeTl) this._activeTl.kill();
         gsap.killTweensOf(this.position); // clear any in-flight hover lift
         this.isOpen = true;

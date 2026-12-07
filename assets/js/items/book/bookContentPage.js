@@ -370,8 +370,6 @@ export function composeContentItems(book, ctx, { textWidthPx, marginXpx, typeSca
 }
 
 // Content rendered on the pages front face (+Z) — the right-hand page when open.
-// Baked at construction so the text is visible from the first frame of the
-// open animation rather than appearing afterward.
 export function createContentPageTexture(book) {
     const { width, height } = book.dimensions;
     const T   = BOOK_DEFAULTS.TEXTURE;
@@ -459,7 +457,7 @@ export function computeContentSizing(book) {
         typeScale = S.TYPE_SCALE_MAX;        // even largest type underfills — grow to max
     } else {
         let lo = S.TYPE_SCALE_MIN, hi = S.TYPE_SCALE_MAX;
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 7; i++) { // 7 halvings: within 1% of the best-fitting scale
             const mid = (lo + hi) / 2;
             if (contentHeightIn(width, mid) <= targetH) lo = mid; else hi = mid;
         }
