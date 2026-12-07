@@ -457,7 +457,7 @@ export function computeContentSizing(book) {
         typeScale = S.TYPE_SCALE_MAX;        // even largest type underfills — grow to max
     } else {
         let lo = S.TYPE_SCALE_MIN, hi = S.TYPE_SCALE_MAX;
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 7; i++) { // 7 halvings: within 1% of the best-fitting scale
             const mid = (lo + hi) / 2;
             if (contentHeightIn(width, mid) <= targetH) lo = mid; else hi = mid;
         }
