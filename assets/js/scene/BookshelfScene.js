@@ -11,6 +11,7 @@ import { InteractionManager } from './InteractionManager.js';
 import { BOOKSHELF_DIMENSIONS, SHELF_SUPPORT, colors, BUSINESS_CARD_DEFAULTS } from '../config/constants.js';
 import { goodreadsSnapshot } from '../data/goodreadsSnapshot.js';
 import { fetchRecentReads } from '../data/goodreads.js';
+import { runInBackground } from '../utils/backgroundQueue.js';
 
 export class BookshelfScene {
     constructor() {
@@ -73,6 +74,11 @@ export class BookshelfScene {
         });
 
         this.items.set(id, { object: book });
+        // Paint and upload the open-book pages ahead of a click, so opening never waits on them.
+        runInBackground(() => {
+            if (!book.parent) return; // swapped out before its turn
+            book.paintPages().forEach(tex => this.sceneManager.renderer.initTexture(tex));
+        });
         return book;
     }
 

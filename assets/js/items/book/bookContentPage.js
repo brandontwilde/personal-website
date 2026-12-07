@@ -370,8 +370,6 @@ export function composeContentItems(book, ctx, { textWidthPx, marginXpx, typeSca
 }
 
 // Content rendered on the pages front face (+Z) — the right-hand page when open.
-// Baked at construction so the text is visible from the first frame of the
-// open animation rather than appearing afterward.
 export function createContentPageTexture(book) {
     const { width, height } = book.dimensions;
     const T   = BOOK_DEFAULTS.TEXTURE;

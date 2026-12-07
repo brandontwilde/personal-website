@@ -8,6 +8,7 @@ import {
     createTitlePageTexture,
     createLogoFrontMaterial,
     loadCoverImage,
+    blankPageTexture,
 } from './bookTextures.js';
 import { createContentPageTexture, computeContentSizing } from './bookContentPage.js';
 import { curveSpineGeometry } from './bookGeometry.js';
@@ -84,12 +85,12 @@ export class Book extends InteractiveItem {
                 metalness: M.COVER_METALNESS,
             }),
             titlePage: new THREE.MeshStandardMaterial({
-                map:       createTitlePageTexture(this),
+                map:       blankPageTexture(),
                 roughness: M.COVER_ROUGHNESS,
                 metalness: M.COVER_METALNESS,
             }),
             contentPage: new THREE.MeshStandardMaterial({
-                map:       createContentPageTexture(this),
+                map:       blankPageTexture(),
                 roughness: M.PAGE_ROUGHNESS,
                 metalness: M.PAGE_METALNESS,
             }),
@@ -255,7 +256,20 @@ export class Book extends InteractiveItem {
 
     // ─── Open / Close ───────────────────────────────────────────────────────────
 
+    // Paints the title and content pages, which only show once the book is open.
+    // Returns the new textures, or [] if they are already painted.
+    paintPages() {
+        if (this._pagesPainted) return [];
+        this._pagesPainted = true;
+        const title   = createTitlePageTexture(this);
+        const content = createContentPageTexture(this);
+        this.materials.titlePage.map   = title;
+        this.materials.contentPage.map = content;
+        return [title, content];
+    }
+
     open(ctx = {}) {
+        this.paintPages();
         if (this._activeTl) this._activeTl.kill();
         window.gsap.killTweensOf(this.position); // clear any in-flight hover lift
         this.isOpen = true;
