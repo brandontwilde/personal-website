@@ -8,10 +8,10 @@ import { Shelf } from '../items/shelf/Shelf.js';
 import { ShelfLabel } from '../items/shelf/ShelfLabel.js';
 import { Stage } from './Stage.js';
 import { InteractionManager } from './InteractionManager.js';
+import { runInBackground } from '../utils/backgroundQueue.js';
 import { BOOKSHELF_DIMENSIONS, SHELF_SUPPORT, colors, BUSINESS_CARD_DEFAULTS } from '../config/constants.js';
 import { goodreadsSnapshot } from '../data/goodreadsSnapshot.js';
 import { fetchRecentReads } from '../data/goodreads.js';
-import { runInBackground } from '../utils/backgroundQueue.js';
 
 export class BookshelfScene {
     constructor() {
