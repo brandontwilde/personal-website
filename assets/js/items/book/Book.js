@@ -35,6 +35,7 @@ export class Book extends InteractiveItem {
         // legible; every other book keeps its full content on the spine.
         this.spineText = modalInfo?.kind === 'review' ? titleParts(content).main : content;
         this._typeScale = 1;
+        this._pagesPainted = false;
 
         // Books with structured content derive their trim size from how much content
         // they hold (fixed readable type → dimensions follow the text, like real
@@ -260,11 +261,11 @@ export class Book extends InteractiveItem {
     // Returns the new textures, or [] if they are already painted.
     paintPages() {
         if (this._pagesPainted) return [];
-        this._pagesPainted = true;
         const title   = createTitlePageTexture(this);
         const content = createContentPageTexture(this);
         this.materials.titlePage.map   = title;
         this.materials.contentPage.map = content;
+        this._pagesPainted = true; // only once both exist, so a failed paint retries on open
         return [title, content];
     }
 
