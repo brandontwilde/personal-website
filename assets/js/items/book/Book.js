@@ -270,7 +270,9 @@ export class Book extends InteractiveItem {
     }
 
     open(ctx = {}) {
-        this.paintPages();
+        // Normally already painted in the background. If not, upload the pages now,
+        // so the work happens before the open animation starts, not in its first frame.
+        this.paintPages().forEach(tex => ctx.renderer?.initTexture(tex));
         if (this._activeTl) this._activeTl.kill();
         window.gsap.killTweensOf(this.position); // clear any in-flight hover lift
         this.isOpen = true;
