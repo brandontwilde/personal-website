@@ -41,6 +41,22 @@ export function albedoTexture(canvas) {
     return tex;
 }
 
+let _blankPage = null;
+
+// Stands in for a page texture until the page is painted. A map of the same kind
+// keeps the material's shader unchanged when the real texture replaces it.
+export function blankPageTexture() {
+    if (!_blankPage) {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = BOOK_DEFAULTS.TEXTURE.TITLE_BG_COLOR;
+        ctx.fillRect(0, 0, 1, 1);
+        _blankPage = albedoTexture(canvas);
+    }
+    return _blankPage;
+}
+
 // Vertical title text on the spine
 export function createSpineTexture(book) {
     const { thickness, height } = book.dimensions;
